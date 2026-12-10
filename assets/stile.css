@@ -118,6 +118,7 @@ h1 { font-size: clamp(40px, 6vw, 74px); font-weight: 750; }
 figure { margin: 0; padding: 10px 10px 0; overflow: hidden; transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s; }
 figure:hover { transform: translateY(-6px) scale(1.01); box-shadow: 0 40px 90px rgba(0, 0, 0, .5), 0 0 60px rgba(79, 214, 240, .12); }
 figure img { border-radius: 14px; width: 100%; }
+.foto figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
 figcaption { padding: 14px 8px 16px; font-size: 15px; color: var(--mute); text-align: center; }
 
 /* riservatezza */
