@@ -18,7 +18,7 @@
   }
   var fermo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var gruppi = [".eroe .testo > *", ".telefono", "section h2", "section .in > p", ".passo", ".scheda", "figure", ".notifica", ".schema",
-    ".spunte li", ".marche span", ".tabella", ".installa li", "details", ".fine .in > *", ".pagina .in > *"];
+    ".spunte li", ".marche span", ".tabella", ".installa li", "details", ".fine .in > *", ".pagina:not(.legale) .in > *"];
   var visti = new Set();
   gruppi.forEach(function (sel) {
     var per = new Map();
