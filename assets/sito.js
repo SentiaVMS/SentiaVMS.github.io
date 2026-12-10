@@ -1,5 +1,21 @@
 // Comparsa allo scorrimento, luce che segue il puntatore sui pannelli, telefono che si inclina.
 (function () {
+  // Versione leggera: Safari di iOS si blocca con molte sfocature dal vivo; altrove si passa
+  // alla versione leggera solo se nei primi secondi la pagina va a scatti.
+  var radice = document.documentElement, ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (ios) radice.classList.add("leggero");
+  else if (window.requestAnimationFrame) {
+    var inizio = 0, quadri = 0;
+    var conta = function (t) {
+      if (document.visibilityState !== "visible") { inizio = 0; quadri = 0; requestAnimationFrame(conta); return; }
+      if (!inizio) inizio = t;
+      quadri++;
+      if (t - inizio < 2500) requestAnimationFrame(conta);
+      else if (quadri / ((t - inizio) / 1000) < 24) radice.classList.add("leggero");
+    };
+    setTimeout(function () { requestAnimationFrame(conta); }, 800);
+  }
   var fermo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var gruppi = [".eroe .testo > *", ".telefono", "section h2", "section .in > p", ".passo", ".scheda", "figure", ".notifica", ".schema",
     ".spunte li", ".marche span", ".tabella", ".installa li", "details", ".fine .in > *", ".pagina .in > *"];

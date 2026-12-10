@@ -185,6 +185,16 @@ footer .voci { display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; color
   .barra .in { gap: 10px; padding-left: 14px; } .btn.piccolo { padding: 8px 14px; font-size: 13.5px; } .marchio { font-size: 18px; }
   table { min-width: 0; font-size: 14px; } th, td { padding: 12px 9px; } tr:first-child th { font-size: 15.5px; } th { width: 26%; }
 }
+/* Versione leggera (classe messa da sito.js: iPhone, iPad e dispositivi che non reggono gli effetti):
+   niente sfocature dal vivo né animazioni continue. */
+html.leggero { scroll-behavior: auto; }
+html.leggero *, html.leggero *::before, html.leggero *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.leggero body::before, html.leggero body::after { filter: none; animation: none; will-change: auto; position: absolute; opacity: .55; }
+html.leggero .telefono, html.leggero .fine img { animation: none; }
+html.leggero .telefono::before { filter: none; }
+html.leggero .barra .in { background: rgba(8, 13, 22, .94); }
+html.leggero .scheda, html.leggero .passo, html.leggero .btn.vuoto, html.leggero .marche span, html.leggero .fine .in { background-color: rgba(22, 30, 44, .86); }
+html.leggero .rivela { transform: translateY(18px); filter: none; transition: opacity .5s, transform .5s; transition-delay: var(--d, 0s); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; } .rivela { opacity: 1; transform: none; filter: none; } html { scroll-behavior: auto; }
 }
